@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+  background: linear-gradient(to bottom, #0a0a1a 30%, #050510);
+  background-image: url("img/background/background.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  font-family: 'Press Start 2P', cursive;
+  color: white;
+  text-align: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Pantalla de inicio */
+.start-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("img/background/background.png") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  color: white;
+  text-align: center;
+}
+
+.title {
+  color: #3aff3a;
+  text-shadow: 3px 3px #000, 0 0 10px #00ff00;
+  margin-top: 40px;
+}
+
+.subtitle {
+  color: #ffa832;
+  text-shadow: 2px 2px #000, 0 0 8px #ff9900;
+  margin-bottom: 50px;
+}
+
+.battlefield {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 100px;
+  margin-bottom: 50px;
+}
+
+/* Personajes enfrentados */
+.player img {
+  width: 120px;
+  transform: scaleX(1);
+}
+
+.zombie img {
+  width: 120px;
+  transform: scaleX(-1); /* lo hace mirar hacia la izquierda */
+}
+
+
+#player-health, #zombie-health {
+  height: 100%;
+  background: red;
+  width: 100%;
+  border-radius: 3px;
+  top: 500px;
+  transition: width 0.3s ease; /* animación suave */
+}
+
+.health-bar {
+  width: 120px;
+  height: 10px;
+  background: #e4dfdf;
+  border: 2px solid #f3f2f733;
+  margin: 8px auto;
+  border-radius: 5px;
+  box-shadow: 0 0 8px #ff0000;
+}
+
+
+
+.options {
+  margin: 20px;
+}
+
+.player, .zombie {
+  width: 140px;   /* ancho fijo */
+  height: 140px;  /* alto fijo */
+  position: relative;
+  z-index: 1; /* sprites detrás */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    z-index: 1; /* sprites detrás */
+}
+
+.player img, .zombie img {
+  position: absolute;
+  bottom: 0;
+  width: 120px;
+  height: auto;
+}
+
+button {
+  background-color: #00ff00;
+  border: 2px solid #000;
+  padding: 10px 20px;
+  color: #000;
+  font-family: 'Press Start 2P';
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform 0.1s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background-color: #00cc00;
+}
+
+#message {
+  margin-top: 10px;
+  font-size: 12px;
+  top: 150px;
+  text-shadow: 2px 2px #000;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Efecto de golpe */
+@keyframes shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-4px, 0); }
+  50% { transform: translate(4px, 0); }
+  75% { transform: translate(-4px, 0); }
+  100% { transform: translate(0, 0); }
+}
+
+.hit {
+  animation: shake 0.3s;
+}
+
+
+.health-bar {
+  position: relative;
+  top: 170px; /* ajustá este valor según lo que necesites (10–20px suele ir bien) */
+  z-index: 2; /* asegura que quede encima del sprite */
+}
+
+.player p,
+.zombie p {
+  position: relative;
+  top: 130px; /* bajá este valor hasta que se vea donde querés */
+  font-size: 12px;
+  z-index: 3; /* asegura que quede por encima */
+  margin: 0; /* quita el margin-top problemático */
+}
+
